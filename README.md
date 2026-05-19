@@ -1,0 +1,30 @@
+# 10 - Async Programming: WebChat
+
+Tutorial submission combining the WebSocket server and the Yew client into a single repository.
+
+## Structure
+
+- [`SimpleWebsocketServer/`](./SimpleWebsocketServer) — WebSocket server written in TypeScript.
+- [`YewChat/`](./YewChat) — Chat client written in Rust + Yew (compiled to WebAssembly).
+
+## Running the full system locally
+
+Open two terminals.
+
+**Terminal 1 — server:**
+```bash
+cd SimpleWebsocketServer
+npm install
+npm start
+```
+
+**Terminal 2 — client:**
+```bash
+cd YewChat
+npm install
+npm start
+```
+
+Then open the client URL printed in terminal 2 in your browser. The client connects to the server over WebSocket.
+
+See each project's own `README.md` for more details.
