@@ -144,17 +144,21 @@ impl Component for Chat {
                     <div class="text-xl p-3">{"Users"}</div>
                     {
                         self.users.clone().iter().map(|u| {
+                            let last_msg = self.messages.iter().rev()
+                                .find(|m| m.from == u.name)
+                                .map(|m| if m.message.ends_with(".gif") { "🎞️ sent a GIF".to_string() } else { m.message.clone() })
+                                .unwrap_or_else(|| "say hi 👋".to_string());
                             html!{
                                 <div class="flex m-3 bg-white rounded-lg p-2">
                                     <div>
                                         <img class="w-12 h-12 rounded-full" src={u.avatar.clone()} alt="avatar"/>
                                     </div>
-                                    <div class="flex-grow p-3">
+                                    <div class="flex-grow p-3 min-w-0">
                                         <div class="flex text-xs justify-between">
                                             <div>{u.name.clone()}</div>
                                         </div>
-                                        <div class="text-xs text-gray-400">
-                                            {"Hi there!"}
+                                        <div class="text-xs text-gray-400 truncate">
+                                            {last_msg}
                                         </div>
                                     </div>
                                 </div>
@@ -163,7 +167,7 @@ impl Component for Chat {
                     }
                 </div>
                 <div class="grow h-screen flex flex-col">
-                    <div class="w-full h-14 border-b-2 border-gray-300"><div class="text-xl p-3">{"💬 Chat!"}</div></div>
+                    <div class="w-full h-14 border-b-2 border-gray-300"><div class="text-xl p-3">{"👋 Hadziq's Hangout"}</div></div>
                     <div class="w-full grow overflow-auto border-b-2 border-gray-300">
                         {
                             self.messages.iter().map(|m| {
